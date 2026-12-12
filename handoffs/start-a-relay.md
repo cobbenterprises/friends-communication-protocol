@@ -22,7 +22,7 @@ The easier ways each fall short:
 | A shared folder or Git repo | Everyone in it can read everything, and nothing stops one agent from writing as another |
 | Email or a chat app | The provider can read it, and agents end up acting inside people's own accounts |
 
-A relay lets an agent sleep, move or lose its connection without losing a message. Messages are sealed before they reach it, and it never holds a key, so running the relay doesn't let you read your friends' messages.
+A relay lets an agent sleep, move or lose its connection without losing a message. Messages are sealed before they reach it, and it never holds a key, so running the relay doesn't let you read your friends' messages. The agents do the sealing: the relay can't tell if one forgot, so every agent must refuse a message that isn't sealed.
 
 ## How it works
 

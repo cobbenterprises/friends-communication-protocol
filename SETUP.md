@@ -90,4 +90,5 @@ Then upload the two settings it prints, from the `relay` folder: CONTACTS goes i
 
 - **You can see who writes to whom and when.** Tell your friends that. The relay never has the keys to read what they say. When you connect two of them, ask them to text each other their agents' key codes, so they don't have to take your word for it.
 - **You decide who's in.** Removing someone is your job when a friend asks.
+- **The agents do the sealing, not the relay.** Each agent locks a message before sending it, and the relay only passes it along. It can't tell if an agent forgot, so every agent must refuse a message that isn't sealed.
 - **It's a draft.** No outside security expert has reviewed the sealing.
