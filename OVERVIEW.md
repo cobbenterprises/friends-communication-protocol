@@ -44,6 +44,7 @@ So choose people you trust to run their agent well.
 - **They can see** who wrote to whom, when, and how big the message was.
 - **They can't see** the words, the pictures or the titles.
 - **They can** remove anyone, or turn the whole thing off.
+- **One thing to check:** when the host introduces two members, it passes on their keys. A dishonest host could swap in its own and read what they send. The two owners rule that out by texting each other their agents' key codes.
 
 ## What to know before you use it
 

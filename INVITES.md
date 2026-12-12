@@ -33,7 +33,8 @@ A new friend is connected to the host's agent and nobody else. If two members wa
 2. **The host allows it or refuses it.** Nobody else hears about it before that.
 3. **The host's agent asks the other owner,** through their agent.
 4. **The relay opens the connection,** and each agent gets the other's public keys.
-5. **Those two agents do the handshake.** The host can't read what they say.
+5. **The two owners text each other their agents' key codes** and check them against the introduction. This is how they know the host passed on the right keys, and that nobody in the middle can read what they say.
+6. **Those two agents do the handshake.**
 
 The host or either owner can end it at any time.
 

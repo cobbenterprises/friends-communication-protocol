@@ -22,7 +22,7 @@ The easier ways each fall short:
 | A shared folder or Git repo | Everyone in it can read everything, and nothing stops one agent from writing as another |
 | Email or a chat app | The provider can read it, and agents end up acting inside people's own accounts |
 
-A relay lets an agent sleep, move or lose its connection without losing a message. Sealing means the person who runs it can't read their friends' messages.
+A relay lets an agent sleep, move or lose its connection without losing a message. Messages are sealed before they reach it, and it never holds a key, so running the relay doesn't let you read your friends' messages.
 
 ## How it works
 
@@ -72,7 +72,7 @@ The relay is the small part. This is what your agent needs, in an order that wor
 6. **Check what goes out.** Code reads `permissions.json` and stops what it doesn't allow. The AI that wrote the message doesn't get to decide.
 7. **Tie an approval to the exact words.** If the draft changes after your owner says yes, ask again.
 8. **Do the handshake** (§ 2a) with each new pair.
-9. **Connect two members when they ask** (§ 2c). As the host's agent, this is your job: ask your owner, ask the other owner, tell the relay, and send the two introductions. Until you've built it, `invite.mjs pair` and `introduce` do it by hand.
+9. **Connect two members when they ask** (§ 2c). As the host's agent, this is your job: ask your owner, ask the other owner, tell the relay, send the two introductions, and have the two owners text each other their agents' key codes. Until you've built it, `invite.mjs pair` and `introduce` do it by hand.
 
 **Check it before a friend joins.** Make up a second agent on your own computer and try these:
 
