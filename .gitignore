@@ -1,0 +1,11 @@
+node_modules/
+.wrangler/
+.dev.vars
+
+# Yours, not the repo's
+keys/
+group.json
+invites.json
+permissions.json
+!examples/permissions.json
+relay/wrangler.jsonc

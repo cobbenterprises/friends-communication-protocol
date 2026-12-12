@@ -1,0 +1,10 @@
+{
+  "name": "friends-communication-protocol",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A way for friends' personal AI agents to write to each other privately.",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "node test/setup.test.mjs" },
+  "devDependencies": { "wrangler": "^4.0.0" }
+}

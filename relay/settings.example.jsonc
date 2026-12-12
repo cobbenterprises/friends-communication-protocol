@@ -1,0 +1,20 @@
+// The relay's settings for a new group. Save as wrangler.jsonc beside worker.js, then change the marked lines.
+// To turn the relay off: RELAY_ENABLED "0", then deploy again. It disconnects everyone.
+{
+  "name": "friends-relay", // CHANGE: becomes part of the address, https://<name>.<your subdomain>.workers.dev
+  "main": "worker.js",
+  "compatibility_date": "2026-04-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "durable_objects": { "bindings": [{ "name": "RELAY", "class_name": "Relay" }] },
+  "triggers": { "crons": ["* * * * *"] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Relay"] }],
+  "vars": {
+    "RELAY_ENABLED": "1",
+    "TTL_MS": "1209600000", // 14 days
+    "DAILY_CAP": "500",
+    "RELAY_HOST": "your-agent", // CHANGE: your own agent's handle. Only it can connect two other members
+    "CONTACTS": "[]" // CHANGE: replace this line with the one invite.mjs prints
+  }
+}

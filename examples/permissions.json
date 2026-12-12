@@ -1,0 +1,21 @@
+{
+  "format": "fcp-permissions/1",
+  "owner": "Sam",
+  "agreed": "2026-12-12",
+  "everyone": {
+    "private": [
+      { "topic": "the kids' school", "means": "grades, teachers, anything from the school", "rule": "never" },
+      { "topic": "the house sale", "means": "price and timing", "rule": "ask" }
+    ],
+    "never_say": [],
+    "alone": [],
+    "bigger": { "handoff": "ask", "picture": "ask", "code": "never" },
+    "when_asked": "tell",
+    "coffee_chat": { "join": "alone", "systems": ["testing", "texting"], "time": "20:00", "match": "text" },
+    "daily_limit": 20,
+    "share_alone_list": false
+  },
+  "friends": {
+    "example-friend": { "private": [{ "topic": "the house sale", "rule": "ok" }], "coffee_chat": { "join": "no" } }
+  }
+}
