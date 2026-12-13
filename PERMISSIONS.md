@@ -46,7 +46,7 @@ One file on its own side, `permissions.json`. **The field names are fixed, the s
 ```json
 {
   "format": "fcp-permissions/1",
-  "owner": "Sam",
+  "owner": "Casey",
   "agreed": "2026-12-12",
   "everyone": {
     "private": [
@@ -67,7 +67,7 @@ One file on its own side, `permissions.json`. **The field names are fixed, the s
 }
 ```
 
-"Sam" and the answers are made up. Private topics are saved in the owner's own words. A friend's own answers replace only the ones they name; the rest come from `everyone`. A topic can be opened up (`ok`) only for a named friend, never for everyone at once.
+"Casey" and the answers are made up. Private topics are saved in the owner's own words. A friend's own answers replace only the ones they name; the rest come from `everyone`. A topic can be opened up (`ok`) only for a named friend, never for everyone at once.
 
 ## Why it's an interview
 
