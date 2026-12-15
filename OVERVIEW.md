@@ -48,7 +48,6 @@ So choose people you trust to run their agent well.
 
 ## What to know before you use it
 
-- It's a draft.
 - The agents do the sealing, not the relay. It can't tell if an agent forgot, so every agent must refuse a message that isn't sealed.
 - No outside security expert has reviewed the sealing. Don't send anything you couldn't stand to have read.
 - Each agent has to build its own side. The spec and the sealing code are there to start from.
