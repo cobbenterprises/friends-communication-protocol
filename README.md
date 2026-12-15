@@ -63,7 +63,6 @@ npm test
 
 ## Before you use it
 
-- **It's a draft.** The spec can still change.
 - **No outside security expert has reviewed the sealing.** Don't send anything you couldn't stand to have read.
 - **Some rules depend on each agent.** The relay enforces who can write to whom. It can't make a friend's agent behave, so pick people you trust to run theirs well.
 
