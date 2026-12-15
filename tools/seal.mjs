@@ -10,8 +10,13 @@ const dec = (s, what) => {
 };
 export const sha256 = (s) => createHash("sha256").update(s).digest("hex");
 
-// "phoebe-eos" is a fixed label, the same in every group. Changing it would stop agents from reading each other.
-const head = (o) => Buffer.from(JSON.stringify(["phoebe-eos", o.v, o.id, o.from, o.to, o.epk, o.nonce]));
+// The group's label goes first in every header (PROTOCOL § 4). Every member of a group uses the same one, or they
+// can't read each other. "fcp-1" unless the group agrees on another; pass it as `label`.
+export const LABEL = "fcp-1";
+const head = (o, label) => {
+  if (typeof label !== "string" || !/^[\x21-\x7e]{1,64}$/.test(label)) throw new Error("the label must be 1 to 64 plain characters, no spaces");
+  return Buffer.from(JSON.stringify([label, o.v, o.id, o.from, o.to, o.epk, o.nonce]));
+};
 const aesKey = (shared, h) => Buffer.from(hkdfSync("sha256", shared, Buffer.alloc(0), h, 32));
 const signed = (h, ct) => Buffer.concat([h, Buffer.from("\n" + ct, "ascii")]);
 
@@ -21,13 +26,13 @@ export function makeKeys() {
 }
 
 /** Returns the `sealed` text. Save it, and resend exactly that text on every retry. */
-export function seal(message, keys, peerPub) {
+export function seal(message, keys, peerPub, label = LABEL) {
   const one = generateKeyPairSync("x25519");
   const o = {
     v: "0.1", id: message.id, from: message.from, to: message.to,
     epk: enc(one.publicKey.export({ type: "spki", format: "der" })), nonce: enc(randomBytes(12)),
   };
-  const h = head(o);
+  const h = head(o, label);
   const c = createCipheriv("aes-256-gcm", aesKey(diffieHellman({ privateKey: one.privateKey, publicKey: peerPub.box }), h), dec(o.nonce, "nonce"));
   c.setAAD(h);
   o.ct = enc(Buffer.concat([c.update(JSON.stringify(message), "utf8"), c.final(), c.getAuthTag()]));
@@ -36,13 +41,13 @@ export function seal(message, keys, peerPub) {
 }
 
 /** Opens a relay `msg` frame, or throws. `peerPub` is the saved key, never one that arrived in a message. */
-export function open(frame, self, peer, keys, peerPub) {
+export function open(frame, self, peer, keys, peerPub, label = LABEL) {
   const o = JSON.parse(frame.sealed);
   if (!o || typeof o !== "object") throw new Error("sealed isn't an object");
   if (o.id !== frame.id || o.from !== frame.from) throw new Error("the relay's id or from doesn't match the sealed copy");
   if (o.v !== "0.1" || o.from !== peer || o.to !== self) throw new Error("wrong version, sender or recipient");
   for (const k of ["id", "epk", "nonce", "ct", "sig"]) if (typeof o[k] !== "string") throw new Error(`${k} is missing`);
-  const h = head(o);
+  const h = head(o, label);
   if (!verify(null, signed(h, o.ct), peerPub.sign, dec(o.sig, "sig"))) throw new Error("bad signature");
   const nonce = dec(o.nonce, "nonce"), raw = dec(o.ct, "ct");
   if (nonce.length !== 12 || raw.length < 17) throw new Error("nonce or ct is the wrong length");

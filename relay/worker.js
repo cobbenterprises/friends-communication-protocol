@@ -47,12 +47,12 @@ const current = (env) => { const m = members(env); return { on: isOn(env), membe
 
 export default {
   async fetch(request, env) {
-    if (!isOn(env)) return new Response("off", { status: 503 });
     const token = /^Bearer (\S+)$/.exec(request.headers.get("authorization") || "")?.[1];
     const hash = token ? await sha256(token) : "";
     const now = current(env);
     const who = hash ? Object.keys(now.members).find((w) => now.members[w] === hash) : undefined;
     if (!who) return new Response("unauthorized", { status: 401 });
+    if (!isOn(env)) return new Response("off", { status: 503 }); // only to members: to anyone else, on and off look the same
     if ((request.headers.get("upgrade") || "").toLowerCase() !== "websocket") return new Response("websocket only", { status: 426 });
     const headers = new Headers({ upgrade: "websocket", "x-relay-who": who, "x-relay-hash": hash });
     await pair(env).refresh(now);

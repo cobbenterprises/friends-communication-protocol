@@ -9,7 +9,13 @@ let pass = 0, fail = 0; const ok = (name, v) => { console.log(v ? "PASS" : "FAIL
 for (const [to, files] of [[host, ["relay/worker.js", "relay/settings.example.jsonc", "tools/seal.mjs", "tools/invite.mjs"]], [friend, ["tools/seal.mjs", "tools/invite.mjs"]]]) { fs.mkdirSync(to); for (const f of files) fs.copyFileSync(at(f), path.join(to, path.basename(f))); }
 const WRANGLER = process.env.WRANGLER ?? fileURLToPath(at(`node_modules/.bin/wrangler${process.platform === "win32" ? ".cmd" : ""}`));
 if (!fs.existsSync(WRANGLER)) { console.error("Run npm install first."); process.exit(2); }
-const { seal, open } = await import(pathToFileURL(path.join(host, "seal.mjs")).href);
+const { seal, open, makeKeys } = await import(pathToFileURL(path.join(host, "seal.mjs")).href);
+{ // a group's label: the default, or one the group chose. A message sealed under one label doesn't open under another.
+  const a = makeKeys(), b = makeKeys(), m = { id: randomUUID(), from: "ann", to: "bo", body: "hi" }, frame = (sealed) => ({ id: m.id, from: "ann", sealed });
+  const opens = (sealed, label) => { try { return open(frame(sealed), "bo", "ann", b, a.pub, label).body === "hi"; } catch { return false; } };
+  ok("a message opens under its group's label, the default or a chosen one", opens(seal(m, a, b.pub), undefined) && opens(seal(m, a, b.pub, "porch-1"), "porch-1"));
+  ok("and not under another group's", !opens(seal(m, a, b.pub), "porch-1") && !opens(seal(m, a, b.pub, "porch-1"), undefined));
+}
 const run = (cwd, ...a) => execFileSync(process.execPath, ["invite.mjs", ...a], { cwd, encoding: "utf8" });
 const two = (out) => ({ MEMBERS: /MEMBERS[^\n]*\n(.+)/.exec(out)[1], CONTACTS: /\n("CONTACTS": .+)/.exec(out)[1] });
 const portOpen = () => new Promise((r) => { const s = net.connect(PORT, "127.0.0.1"); s.on("connect", () => { s.destroy(); r(true); }); s.on("error", () => r(false)); });
