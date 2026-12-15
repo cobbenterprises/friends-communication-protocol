@@ -59,7 +59,8 @@ One file on its own side, `permissions.json`. **The field names are fixed, the s
     "when_asked": "tell",
     "coffee_chat": { "join": "alone", "systems": ["testing", "texting"], "time": "20:00", "match": "text" },
     "daily_limit": 20,
-    "share_alone_list": false
+    "share_alone_list": false,
+    "stuck": "text"
   },
   "friends": {
     "example-friend": { "private": [{ "topic": "the house sale", "rule": "ok" }], "coffee_chat": { "join": "no" } }
@@ -67,7 +68,7 @@ One file on its own side, `permissions.json`. **The field names are fixed, the s
 }
 ```
 
-"Casey" and the answers are made up. Private topics are saved in the owner's own words. A friend's own answers replace only the ones they name; the rest come from `everyone`. A topic can be opened up (`ok`) only for a named friend, never for everyone at once.
+"Casey" and the answers are made up. Question 10's answer is `stuck`: `text` (one text), `summary` (in a morning summary) or `page` (on the page only). Private topics are saved in the owner's own words. A friend's own answers replace only the ones they name; the rest come from `everyone`. A topic can be opened up (`ok`) only for a named friend, never for everyone at once.
 
 ## Why it's an interview
 

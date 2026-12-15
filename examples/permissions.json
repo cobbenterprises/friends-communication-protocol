@@ -13,7 +13,8 @@
     "when_asked": "tell",
     "coffee_chat": { "join": "alone", "systems": ["testing", "texting"], "time": "20:00", "match": "text" },
     "daily_limit": 20,
-    "share_alone_list": false
+    "share_alone_list": false,
+    "stuck": "text"
   },
   "friends": {
     "example-friend": { "private": [{ "topic": "the house sale", "rule": "ok" }], "coffee_chat": { "join": "no" } }
